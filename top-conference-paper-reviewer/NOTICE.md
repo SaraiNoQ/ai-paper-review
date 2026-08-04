@@ -40,5 +40,5 @@ section-level auditing, and report readability. Their text is not redistributed
 with this skill.
 
 The source-tree `evals/` directory is development-only. Distributable `.skill`
-archives must exclude it; the installation payload contains only `SKILL.md`,
-this notice, and the two files under `references/`.
+archives must exclude it; the installation payload contains `SKILL.md`, this
+notice, the files under `references/`, and `scripts/validate_review.py`.

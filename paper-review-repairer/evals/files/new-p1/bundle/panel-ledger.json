@@ -1,0 +1,48 @@
+{
+  "schema_version": "paper-review-ledger/v1",
+  "requested_reviewers": 3,
+  "completed_reviewers": ["R1", "R2", "R3"],
+  "failed_reviewers": [],
+  "reviewer_prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reviewer_runs": [
+    {"reviewer": "R1", "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "artifact": "panel/R1.md", "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111"},
+    {"reviewer": "R2", "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "artifact": "panel/R2.md", "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"},
+    {"reviewer": "R3", "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "artifact": "panel/R3.md", "artifact_sha256": "3333333333333333333333333333333333333333333333333333333333333333"}
+  ],
+  "canonical_finding_ids": ["F-001"],
+  "strength_ids": [],
+  "venue_rule_ids": [],
+  "score_fields": [],
+  "rejected_finding_ids": [],
+  "unverified_finding_ids": [],
+  "findings": [
+    {
+      "id": "F-001",
+      "revision_priority": "P1",
+      "severity": "moderate",
+      "status": "confirmed_error",
+      "evidence_confidence": "high",
+      "verifier_verdict": "confirmed",
+      "dimension": "numerical_consistency",
+      "source_candidates": [{"reviewer": "R1", "candidate_id": "C-001"}],
+      "panel_support": "1/3",
+      "support_level": "isolated",
+      "severity_votes": {"moderate": 1},
+      "evidence_anchors": ["main.tex:6", "main.tex:10"],
+      "affected_claim": "C-01",
+      "counter_evidence_checked": "The displayed values are 78 and 70, whose difference is 8.",
+      "issue": "The abstract states a 10-point gain, but 78 minus 70 equals 8.",
+      "why_it_matters": "The headline result is numerically inconsistent.",
+      "minimal_fix": "Replace 10 with 8 in the abstract."
+    }
+  ],
+  "verifier": {
+    "status": "completed",
+    "artifact": "panel/verifier.md",
+    "artifact_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "finding_decisions": [{"id": "F-001", "verdict": "confirmed"}],
+    "strength_decisions": [],
+    "venue_rule_decisions": [],
+    "score_decisions": []
+  }
+}

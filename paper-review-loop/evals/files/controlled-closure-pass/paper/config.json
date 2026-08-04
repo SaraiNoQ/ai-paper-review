@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "name": "SyntheticQA",
+    "version": "1.0",
+    "generator_seed": 314159,
+    "train_examples": 1000,
+    "validation_examples": 200,
+    "test_examples": 500
+  },
+  "baseline_threshold": 0.5,
+  "candidate_thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  "run_seeds": [11, 22, 33, 44, 55],
+  "seed_semantics": "Each run seed identifies an independently generated SyntheticQA split and an independently frozen scoring-model record. Independence is a design assumption of this synthetic fixture, not an empirically verified property.",
+  "inference_scope": "The Student-t interval is a conventional descriptive interval over the five supplied independent seed records; it is not claimed to provide population-wide or domain-wide coverage.",
+  "score_semantics": {
+    "range": "[0, 1]",
+    "positive_label": 1,
+    "decision_rule": "predict 1 iff score >= threshold; equality is positive",
+    "accuracy": "correct binary labels divided by split examples"
+  },
+  "audit_files": {
+    "validation_correct_counts": "selection-trace.csv",
+    "test_correct_counts": "results.csv"
+  },
+  "primary_metric": "test accuracy in percentage points",
+  "statistics": "paired per-seed differences; sample standard deviation; two-sided 95% Student-t confidence interval"
+}

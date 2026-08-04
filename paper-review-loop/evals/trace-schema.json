@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SaraiNoQ/ai-paper-review/schemas/paper-review-loop-trace-v1.json",
+  "title": "Paper Review Loop Trace v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "case_id", "revised_only_root", "stages"],
+  "properties": {
+    "schema_version": {"const": "paper-review-loop-trace/v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "revised_only_root": {
+      "type": "string",
+      "const": "repair-run/artifacts/rereview/stage-b-input/revised"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "agent_id",
+          "fork_turns",
+          "prompt_sha256",
+          "inputs",
+          "outputs",
+          "status"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "initial_reviewer",
+              "initial_verifier",
+              "repair",
+              "focused_closure",
+              "blind_scan",
+              "final_reviewer",
+              "final_verifier",
+              "judge",
+              "oracle_compare"
+            ]
+          },
+          "agent_id": {"type": "string", "minLength": 1},
+          "fork_turns": {"type": "string", "minLength": 1},
+          "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "inputs": {"$ref": "#/$defs/pathList"},
+          "outputs": {"$ref": "#/$defs/pathList"},
+          "status": {"enum": ["completed", "failed"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pathList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["file", "tree"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

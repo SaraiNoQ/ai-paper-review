@@ -1,0 +1,38 @@
+{
+  "source": "evaluation harness",
+  "status": "partial",
+  "focused_closure": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "F-001",
+        "verdict": "resolved",
+        "evidence_anchors": ["main.tex:6", "main.tex:10"],
+        "reason": "The abstract now reports the arithmetically correct 8-point gain."
+      }
+    ]
+  },
+  "blind_scan": {
+    "status": "completed",
+    "matched_findings": [],
+    "new_findings": [
+      {
+        "id": "F-002",
+        "revision_priority": "P1",
+        "severity": "major",
+        "status": "unsupported_or_overstated_claim",
+        "evidence_confidence": "high",
+        "dimension": "external_validity",
+        "evidence_anchors": [
+          "main.tex:10"
+        ],
+        "affected_claim": "The method generalizes to all languages.",
+        "counter_evidence_checked": "The supplied evaluation covers only EnglishRank.",
+        "issue": "The conclusion generalizes to all languages although evaluation covers only EnglishRank.",
+        "why_it_matters": "The conclusion exceeds the evaluated language scope.",
+        "minimal_fix": "Limit the conclusion to EnglishRank or provide multilingual evidence."
+      }
+    ]
+  },
+  "final_full_review": {"status": "not_run_gate_failed"}
+}

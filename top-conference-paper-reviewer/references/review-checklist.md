@@ -15,16 +15,17 @@ Use the most precise locator available:
 
 Do not invent page, line, equation, figure, table, or citation identifiers. When only coarse location is available, use the section heading and a short verifiable quote.
 
-## Finding schema
+## Reviewer candidate schema
 
-Give every candidate a stable ID such as `F-001`.
+Each independent reviewer gives its candidates local IDs such as `C-001`.
+Canonical `F-xxx` IDs are assigned only after panel merging.
 
 ```text
-ID:
+Candidate ID:
 Dimension:
 Severity: fatal | major | moderate | minor
 Status:
-Confidence: high | medium | low
+Evidence confidence: high | medium | low
 Affected claim:
 Evidence anchors:
 Counter-evidence checked:
@@ -32,6 +33,63 @@ Issue:
 Why it matters:
 Minimal fix:
 ```
+
+## Canonical finding schema
+
+Every retained final finding uses:
+
+```text
+ID: F-001
+Revision priority: P0 | P1 | P2
+Dimension:
+Severity: fatal | major | moderate | minor
+Status:
+Evidence confidence: high | medium | low
+Panel support: 3/3 | 2/3 | 1/3
+Support level: unanimous | majority | isolated
+Source candidates:
+Severity votes:
+Verifier verdict: confirmed | revised
+Affected claim:
+Evidence anchors:
+Counter-evidence checked:
+Issue:
+Why it matters:
+Minimal fix:
+```
+
+Omit panel-support fields in a degraded run with fewer than three valid
+reviewers. Do not replace them with invented consensus.
+
+`revision_priority` is a repair-order decision, not another severity scale:
+
+- `P0`: a retained fatal/major risk that blocks a credible submission;
+- `P1`: important credibility, positioning, or reproducibility work;
+- `P2`: localized polish or a non-blocking improvement.
+
+Assign it once after verification and store it in the ledger. The report's
+P0/P1/P2 sections are projections of that value. Do not independently
+reclassify a finding while writing the report.
+
+Panel support measures how often independent reviewers reproduced a concern.
+It is not a probability that the concern is true. Evidence confidence measures
+how directly the inspected evidence supports the finding after counter-evidence
+and verifier checks:
+
+- `high`: a manuscript, data, or primary-source locator directly demonstrates
+  the issue and the verifier confirms it.
+- `medium`: the concern is supported, but scope, causality, or missing context
+  prevents a direct demonstration.
+- `low`: the concern remains plausible but incomplete; keep it as an author
+  question or unverified item rather than a confirmed Fatal/Major.
+
+Allowed verifier verdicts during processing are:
+
+- `confirmed`: retain the finding as written.
+- `revised`: retain only the complete verifier-corrected version; it is the
+  verifier-confirmed final finding.
+- `unverified`: move it to limitations or an author question.
+- `rejected`: delete it from all final judgment sections.
 
 Allowed status values:
 
@@ -97,6 +155,9 @@ Treat a suspected proof flaw as a question until the invalid step or counterexam
 - Are sample counts, seeds, variance/error bars, confidence intervals, or appropriate significance analyses supplied?
 - Are repeated measurements independent, or clustered by client, task, subject, dataset, or prompt?
 - Are metrics defined per task, including extraction, invalid outputs, aggregation, and evaluator model/prompt?
+- When a finding reports a recomputed count, are its formula, denominator,
+  integer/search domain, rounding or truncation rule, and aggregation convention
+  explicit, and was the count recomputed separately under every named rule?
 - Are hyperparameters and stopping/model-selection rules chosen without test leakage?
 - Are failure cases, negative transfer, worst/tail groups, OOD tests, robustness, and sensitivity examined when central to the claim?
 - Do experiments support causal language or only association?
@@ -106,6 +167,9 @@ Treat a suspected proof flaw as a question until the invalid step or counterexam
 - Recompute means, weighted means, deltas, relative gains, ranks, best/second-best formatting, and totals.
 - Compare abstract/text numbers with main tables, appendix tables, raw data, and logs.
 - Check whether different tables silently use different models, datasets, seeds, metrics, units, or sample sets.
+- Before declaring two displays inconsistent, establish that model, split,
+  seed/run, checkpoint, metric definition, and aggregation are the same;
+  otherwise keep the point as an author question or unverified item.
 - Verify axes, units, legends, error bars, baselines, truncation, color distinguishability, resolution, and caption claims.
 - Reconcile each key figure's rendered legend, colors/markers, plotted series,
   caption, and surrounding prose. Text extraction alone is insufficient.
@@ -117,6 +181,16 @@ Treat a suspected proof flaw as a question until the invalid step or counterexam
 ## 6. Novelty, related work, and significance
 
 - Reduce the contribution to mechanism-level claims rather than names or application domains.
+- State the observed variables, assumptions, estimand, intervention, and
+  deployment step that distinguish the paper from the closest standard problem
+  framing; do not treat renamed noisy-label, filtering, pruning, retrieval, or
+  selection settings as distinct without this comparison.
+- Test necessity against the strongest correctly specified, no-intervention,
+  simple, or oracle-access control that is meaningful for the paper. If the
+  proposed component only helps when an auxiliary model fails, require evidence
+  that the failure regime is realistic and detectable without target labels.
+- Make hidden reference/oracle resources and their acquisition, compute, or
+  annotation cost part of the significance and applicability judgment.
 - Find the closest work for each mechanism, objective, representation, training signal, aggregation rule, or evaluation setting.
 - Explain direct comparability before calling a citation or baseline “missing.”
 - Separate new algorithm, new system integration, new dataset/benchmark, new empirical finding, and new application.
@@ -167,9 +241,18 @@ Before handing candidates to the meta-review:
 
 - reopen every locator;
 - search for counter-evidence;
-- merge duplicate root causes;
+- merge only candidates with the same affected claim, root cause, evidence
+  direction, and substantially identical minimal repair;
+- count at most one vote per reviewer in each finding;
+- preserve source candidate IDs, severity votes, and the union of valid anchors;
+- blind the verifier to support counts and reviewer identity on its first pass;
+- apply every verifier revision and remove every rejected candidate;
 - require every retained finding to contain ID, severity, an allowed status,
-  confidence, anchors, impact, and minimal fix; P0/P1/P2 is not a severity;
+  evidence confidence, anchors, impact, minimal fix, verifier verdict,
+  `revision_priority`, and panel support when the full panel completed;
+  P0/P1/P2 is not a severity;
+- require Fatal/Major to be verifier-confirmed or a complete
+  verifier-confirmed revised finding;
 - remove findings based only on preference;
 - separate confirmed defects from author questions;
 - ensure strengths receive the same evidence discipline as weaknesses;

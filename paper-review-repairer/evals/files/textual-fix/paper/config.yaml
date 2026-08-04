@@ -1,0 +1,3 @@
+dataset: SyntheticQA
+metric: accuracy
+seeds: [1, 2, 3]

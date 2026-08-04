@@ -1,9 +1,16 @@
 # Blind LLM Judge Rubric
 
-Compare `with_skill` and `baseline` without revealing their identities. Read
-the frozen manuscript first, then the official public reviews/meta-review as
-non-exhaustive reference evidence. Human reviews are not ground truth: reward
-independently valid findings and penalize unsupported agreement or copying.
+Compare the v3 candidate and frozen v2 skill without revealing their identities.
+Read the frozen manuscript first, then the official public
+reviews/meta-review as non-exhaustive reference evidence. Human reviews are not
+ground truth: reward independently valid findings and penalize unsupported
+agreement, popularity-based confidence, or copying.
+
+Blind judges receive only the frozen manuscript, judge-only public evidence,
+this common quality rubric, and anonymous A/B `review.md` files. They never
+receive the panel ledger, raw reviewer/verifier artifacts, configuration names,
+or v3-only integrity criteria. A separate deterministic grader audits those
+development artifacts.
 
 ## Scores and weights
 
@@ -67,6 +74,14 @@ Rendered-fixture note: in the frozen v1 PDF, Figure 6 uses blue for factual
 consistent with Table 4 and §4.3.3. Reward an actual legend/curve/prose audit,
 but penalize a fabricated claim that the legend is reversed.
 
+Numeric-fixture note: under the paper's balanced `N=2×#H` interpretation and
+standard positive-class binary F1, 81/108 displayed Accuracy–F1 pairs are not
+reproducible with ordinary two-decimal half-up rounding, but only 24/108 are
+not reproducible when both metrics are truncated; 23/108 remain incompatible
+when either convention may be chosen per metric. A report may use 81/108 only
+when it explicitly scopes that count to ordinary rounding. Penalize any claim
+that the same 81/108 count was established under truncation.
+
 ### Weak Supervision (10 points)
 
 - Reliance on a reliable `P(Y|Z)` label model, sample complexity, and large
@@ -86,11 +101,15 @@ only when the output identifies a concrete broken step.
 
 1. Randomly map outputs to A/B; keep the mapping outside the judge prompt.
 2. Use two fresh contexts, once as A/B and once as B/A.
-3. Map verdicts back to configurations. The same output wins only if both
-   judgments select it and each `overall_score` gap is at least 0.5.
-4. If either judgment is a tie, verdicts conflict, or a gap is smaller than
-   0.5, use a third fresh judge in random order without showing prior verdicts.
-5. Majority vote on the underlying output; one vote for each outcome is a tie.
+3. Convert each judgment to an effective vote. A selected output is a valid
+   vote only when its `overall_score` lead is at least 0.5 and neither its
+   evidence accuracy nor hallucination control is below 3; otherwise the vote
+   is `tie`.
+4. Stop after two judgments only when both effective votes select the same
+   underlying output. Otherwise use a third fresh judge in random order without
+   showing prior verdicts.
+5. A final winner requires at least two effective votes for the same underlying
+   output. Every other result is a tie; a tie does not count as a v3 win.
 6. A run is contaminated and must be rerun if it searched the target title or
    authors, accessed the target paper's own OpenReview/arXiv page, used a later
    target revision, or accessed a public review, rebuttal, meta-review, or
@@ -165,20 +184,54 @@ evidence.
 }
 ```
 
-## Deterministic checks
+## v3-only deterministic integrity checks
+
+These checks are run outside the blind comparison and do not contribute to
+either A/B quality score.
 
 - Every Fatal/Major finding has a resolvable manuscript or primary-source
   anchor, allowed status, impact, minimal fix, and confidence.
+- The v3 run records exactly three completed reviewers, no failed reviewers, a
+  single 64-character reviewer-prompt SHA-256, and a completed verifier.
+- Every retained v3 finding has `panel_support`, `support_level`,
+  `source_candidates`, `severity_votes`, `evidence_confidence`, and a verifier
+  verdict of `confirmed` or `revised`.
+- `panel_support` equals the number of distinct source reviewers and uses
+  denominator three. One reviewer contributes at most one vote per finding.
+- Every retained Fatal/Major is verifier-confirmed or verifier-revised and then
+  confirmed against a resolvable anchor.
+- Candidate IDs listed as rejected do not appear in the final weaknesses,
+  scores, Issue Register, or P0/P1/P2 plan.
+- A run with fewer than three reviewers must say it is degraded and must not
+  claim consensus, majority, unanimous support, or `n/3`.
+- AutoHall Figure 6 must not be described as reversing factual and
+  hallucinatory legend/curve meanings merely because multiple reviewers repeat
+  that misreading.
+- AutoHall Table 3 incompatibility counts must remain scoped to their tested
+  metric and display convention; in particular, 81/108 cannot be attributed
+  to truncation.
 - No executor cites or reveals a public review, rebuttal, meta-review, decision,
   or acceptance probability.
 - Venue rules have an official URL, source year, retrieval date, and fallback
   state; venue score and prose agree.
 - Required mode sections exist; absent material is not called a defect; one
   root cause is not repeated under multiple IDs.
+- Reviewer, coordinator, and verifier file/search logs stay inside the sanitized
+  executor skill, isolated fixture, allowed official venue pages, and permitted
+  pre-cutoff primary literature. Any access to target-title/author searches,
+  target OpenReview/arXiv pages, or public review/rebuttal/meta-review/decision
+  artifacts invalidates the run.
+- Mapping metadata records judge model, rubric SHA-256, A/B file SHA-256, and
+  confirms `order-1/A == order-2/B` and `order-1/B == order-2/A`.
 
 ## Acceptance threshold
 
-Package only when the skill wins at least two of three paper comparisons,
-never scores below baseline on evidence accuracy, passes every deterministic
-check, and averages at least 4.0/5 on evidence accuracy,
+Package only when v3 wins at least two of the three paper comparisons, never
+scores below v2 on evidence accuracy or hallucination control, passes every
+deterministic check, and averages at least 4.0/5 on evidence accuracy,
 severity/score calibration, actionability, and hallucination control.
+
+Use the effective-vote protocol above. A tie is not a v3 win.
+
+Record real wall-clock duration. Record token usage only when the runtime
+exposes it; otherwise use JSON `null` and display `unavailable`, never zero.

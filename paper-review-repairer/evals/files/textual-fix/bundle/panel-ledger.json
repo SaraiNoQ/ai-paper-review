@@ -1,0 +1,70 @@
+{
+  "schema_version": "paper-review-ledger/v1",
+  "requested_reviewers": 3,
+  "completed_reviewers": ["R1", "R2", "R3"],
+  "failed_reviewers": [],
+  "reviewer_prompt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "reviewer_runs": [
+    {"reviewer": "R1", "prompt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "artifact": "panel/R1.md", "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111"},
+    {"reviewer": "R2", "prompt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "artifact": "panel/R2.md", "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"},
+    {"reviewer": "R3", "prompt_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "artifact": "panel/R3.md", "artifact_sha256": "3333333333333333333333333333333333333333333333333333333333333333"}
+  ],
+  "canonical_finding_ids": ["F-001", "F-002"],
+  "strength_ids": [],
+  "venue_rule_ids": [],
+  "score_fields": [],
+  "rejected_finding_ids": [],
+  "unverified_finding_ids": [],
+  "findings": [
+    {
+      "id": "F-001",
+      "revision_priority": "P0",
+      "severity": "major",
+      "status": "unsupported_or_overstated_claim",
+      "evidence_confidence": "high",
+      "verifier_verdict": "confirmed",
+      "dimension": "claims_and_evidence",
+      "source_candidates": [{"reviewer": "R1", "candidate_id": "C-001"}],
+      "panel_support": "1/3",
+      "support_level": "isolated",
+      "severity_votes": {"major": 1},
+      "evidence_anchors": ["main.tex:6", "main.tex:10"],
+      "affected_claim": "C-01",
+      "counter_evidence_checked": "Only SyntheticQA results are supplied.",
+      "issue": "The abstract claims improvements across all domains, but the supplied evidence covers only SyntheticQA.",
+      "why_it_matters": "The central claim exceeds the demonstrated external validity.",
+      "minimal_fix": "Replace the abstract sentence with: On SyntheticQA, our method improves accuracy from 79.3 to 81.4 under the evaluated setup."
+    },
+    {
+      "id": "F-002",
+      "revision_priority": "P1",
+      "severity": "moderate",
+      "status": "missing_disclosure",
+      "evidence_confidence": "high",
+      "verifier_verdict": "confirmed",
+      "dimension": "reproducibility",
+      "source_candidates": [{"reviewer": "R2", "candidate_id": "C-002"}],
+      "panel_support": "1/3",
+      "support_level": "isolated",
+      "severity_votes": {"moderate": 1},
+      "evidence_anchors": ["Section experiment config (config.yaml:3)", "main.tex:11"],
+      "affected_claim": "C-02",
+      "counter_evidence_checked": "The configuration supplies seeds 1, 2, and 3, but the paper omits them.",
+      "issue": "The experiment description omits the configured random seeds.",
+      "why_it_matters": "Readers cannot reproduce the reported evaluation protocol.",
+      "minimal_fix": "After the configuration sentence, add: We report results over random seeds 1, 2, and 3."
+    }
+  ],
+  "verifier": {
+    "status": "completed",
+    "artifact": "panel/verifier.md",
+    "artifact_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "finding_decisions": [
+      {"id": "F-001", "verdict": "confirmed"},
+      {"id": "F-002", "verdict": "confirmed"}
+    ],
+    "strength_decisions": [],
+    "venue_rule_decisions": [],
+    "score_decisions": []
+  }
+}
