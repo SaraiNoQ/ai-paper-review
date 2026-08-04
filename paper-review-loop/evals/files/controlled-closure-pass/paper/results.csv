@@ -1,0 +1,6 @@
+seed,test_examples,baseline_correct,baseline_accuracy,selected_threshold,calibrated_correct,calibrated_accuracy
+11,500,395,79.0,0.6,405,81.0
+22,500,398,79.6,0.7,407,81.4
+33,500,394,78.8,0.6,404,80.8
+44,500,397,79.4,0.6,408,81.6
+55,500,396,79.2,0.6,406,81.2

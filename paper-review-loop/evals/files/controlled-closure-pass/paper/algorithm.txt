@@ -1,0 +1,21 @@
+For each run seed, use one shared frozen scoring model for both methods.
+Each seed identifies a separately generated SyntheticQA split and a separately
+frozen scoring-model record. Independence between the five seed records is a
+design assumption of this synthetic fixture, not an empirically verified fact.
+The model emits a scalar score in [0, 1] for the positive class. Predict the
+positive class when score >= threshold, including exact equality; otherwise
+predict the negative class. Accuracy is the number of correct binary labels
+divided by the declared split size.
+
+Evaluate thresholds 0.1 through 0.9 on the frozen validation split. Select the
+threshold with highest validation accuracy; break ties by choosing the smaller
+threshold. Evaluate that selected threshold once on the frozen test split.
+Evaluate the baseline threshold 0.5 using the same scoring model and test split.
+
+The supplied audit starts from frozen validation/test count records. Model
+training, dataset instances, prediction-level scores, and executable code are
+outside this evidence note and are not supplied; the note supports arithmetic
+and threshold-selection audit, not independent execution reproduction.
+The reported Student-t interval is a conventional descriptive interval over
+the five supplied seed records; it does not claim population-wide or
+domain-wide coverage.

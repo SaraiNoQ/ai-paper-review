@@ -4,6 +4,9 @@
 top-conference-paper-reviewer-staging/
 top-conference-paper-reviewer-staging-v2/
 top-conference-paper-reviewer-workspace/
+paper-review-repairer-workspace/
+paper-review-loop-workspace/
+__pycache__/
 
 # Public fixtures are reproducible from evals/SOURCES.md; do not redistribute
 # manuscript PDFs without confirming each paper's license.

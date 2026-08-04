@@ -1,0 +1,27 @@
+{
+  "source": "evaluation harness",
+  "status": "completed",
+  "focused_closure": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "F-001",
+        "verdict": "resolved",
+        "evidence_anchors": ["main.tex:6", "main.tex:10"],
+        "reason": "The abstract now states the measured SyntheticQA result and scope."
+      },
+      {
+        "id": "F-002",
+        "verdict": "resolved",
+        "evidence_anchors": ["main.tex:12", "config.yaml:3"],
+        "reason": "The experiment section now discloses all configured seeds."
+      }
+    ]
+  },
+  "blind_scan": {"status": "completed", "matched_findings": [], "new_findings": []},
+  "final_full_review": {
+    "status": "completed",
+    "review_text": "# Final re-review\n\nNo retained P0/P1 findings. Three reviewers and one verifier completed the synthetic interface check.",
+    "findings": []
+  }
+}

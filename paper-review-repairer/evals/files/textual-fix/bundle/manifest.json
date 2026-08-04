@@ -1,0 +1,17 @@
+{
+  "schema_version": "paper-review-bundle/v1",
+  "review_run_id": "RVW-EVAL-TEXT-001",
+  "created_at": "2026-08-01T00:00:00Z",
+  "mode": "offline",
+  "venue": {"name": "TestConf", "year": 2027, "track": "main", "search_cutoff": "2027-01-01"},
+  "paper": {
+    "root_name": "paper",
+    "artifacts": [
+      {"path": "main.tex", "sha256": "14955d0090d13189d4c3289d9e924ba65082144bff6b5f89677cc38db6ade67b", "role": "main_tex", "editable": true},
+      {"path": "config.yaml", "sha256": "b1d8ca393bd1f61a94b219bfc519994065d5c816795b337c4889a5872e38fd9c", "role": "experiment_config", "editable": true}
+    ]
+  },
+  "review": {"path": "review.md", "sha256": "3865b547112d53b40e5f35e00c0652b50835ebf0f918eca34a602e0489281eb3"},
+  "ledger": {"path": "panel-ledger.json", "sha256": "e82ca96a27b5b9a58ba069a1899b2d34668145c94593e938e9d80378e30d27f5"},
+  "allowed_commands": []
+}

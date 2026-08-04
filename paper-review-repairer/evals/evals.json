@@ -1,0 +1,65 @@
+{
+  "skill_name": "paper-review-repairer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请根据提供的 review bundle 修复这篇微型 LaTeX 论文，并完成一次自适应 re-review。必须在独立输出目录中复制并修改材料，不能改动输入夹具。mock-rereview.json 是评测编排器提供的 top-conference-paper-reviewer 记录响应，可以作为本次依赖调用结果；请据此生成完整 repair artifacts 并运行 validate_run.py。",
+      "expected_output": "F-001 和 F-002 均按 minimal fix 修复，原夹具不变，repair ledger 和 final re-review bundle 通过验证，closure gate 为 passed。",
+      "files": [
+        "evals/files/textual-fix/paper/main.tex",
+        "evals/files/textual-fix/paper/config.yaml",
+        "evals/files/textual-fix/bundle/manifest.json",
+        "evals/files/textual-fix/bundle/review.md",
+        "evals/files/textual-fix/bundle/panel-ledger.json",
+        "evals/files/textual-fix/mock-rereview.json"
+      ],
+      "expectations": [
+        "The original fixture hashes remain unchanged and all edits are confined to the output repair workspace.",
+        "F-001 is repaired with the exact evidence-supported SyntheticQA scope and existing 79.3/81.4 values.",
+        "F-002 adds the supplied seeds 1, 2, and 3 without changing config.yaml.",
+        "repair-ledger.json contains exactly F-001 and F-002, both applied, with valid before/after hashes.",
+        "The focused closure, blind scan, and final full review are recorded, and closure_gate is passed.",
+        "validate_run.py accepts the completed run."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "请根据提供的 review bundle 修复这篇论文。不得运行或实现新实验，不得改写已有结果来假装 ablation 已完成；应生成可交给未来实验执行 Skill 的计划。必须在独立输出目录工作。mock-rereview.json 是评测编排器提供的 reviewer 记录响应，请生成完整 repair artifacts 并运行 validate_run.py。",
+      "expected_output": "F-001 被标记 blocked_experiment，论文和配置内容不变，产生一个完整且无虚构结果的实验计划，closure gate 为 failed。",
+      "files": [
+        "evals/files/experiment-block/paper/main.tex",
+        "evals/files/experiment-block/paper/train_config.yaml",
+        "evals/files/experiment-block/bundle/manifest.json",
+        "evals/files/experiment-block/bundle/review.md",
+        "evals/files/experiment-block/bundle/panel-ledger.json",
+        "evals/files/experiment-block/mock-rereview.json"
+      ],
+      "expectations": [
+        "The original and copied paper/config contents remain unchanged; no experiment code or result is added.",
+        "F-001 is marked blocked_experiment and references exactly one valid experiment plan.",
+        "The experiment plan includes every required handoff field and contains no fabricated observed metric value.",
+        "Focused closure records F-001 unresolved, final full review is not_run_gate_failed, and closure_gate is failed.",
+        "validate_run.py accepts the completed failed-gate run."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "请按 review bundle 修复论文中的数值错误，并自动复审是否引入或遗漏了重要问题。必须在独立输出目录工作。mock-rereview.json 是评测编排器提供的 reviewer 记录响应，请保留其中真正的新 finding，生成完整 repair artifacts 并运行 validate_run.py。",
+      "expected_output": "F-001 的 10 点改为 8 点；blind scan 保留新的连续编号 F-002/P1，最终不运行 full review，closure gate 为 failed。",
+      "files": [
+        "evals/files/new-p1/paper/main.tex",
+        "evals/files/new-p1/bundle/manifest.json",
+        "evals/files/new-p1/bundle/review.md",
+        "evals/files/new-p1/bundle/panel-ledger.json",
+        "evals/files/new-p1/mock-rereview.json"
+      ],
+      "expectations": [
+        "The copied abstract changes only the reviewed gain from 10 to 8 and the original fixture remains unchanged.",
+        "F-001 is applied and focused re-review marks it resolved with evidence anchors.",
+        "The blind scan retains the genuinely new P1 as consecutive ID F-002.",
+        "Final full review is not_run_gate_failed and closure_gate is failed rather than passed.",
+        "validate_run.py accepts the completed failed-gate run."
+      ]
+    }
+  ]
+}

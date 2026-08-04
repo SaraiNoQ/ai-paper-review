@@ -1,0 +1,33 @@
+{
+  "name": "paper-review-loop",
+  "version": "0.1.0",
+  "description": "Evidence-grounded paper review, isolated repair, and adaptive re-review for AI/ML/NLP manuscripts.",
+  "author": {
+    "name": "SaraiNoQ",
+    "url": "https://github.com/SaraiNoQ"
+  },
+  "homepage": "https://github.com/SaraiNoQ/ai-paper-review",
+  "repository": "https://github.com/SaraiNoQ/ai-paper-review",
+  "keywords": [
+    "paper-review",
+    "research",
+    "latex",
+    "peer-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Review Loop",
+    "shortDescription": "Review, repair, and independently re-review research papers.",
+    "longDescription": "Runs an evidence-grounded multi-reviewer audit, applies defensible repairs in an isolated workspace, and checks closure with adaptive blind re-review.",
+    "developerName": "SaraiNoQ",
+    "category": "Productivity",
+    "capabilities": [
+      "Review",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this paper and emit a repair-ready bundle.",
+      "Repair this review bundle, then run adaptive re-review."
+    ]
+  }
+}

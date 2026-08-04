@@ -1,0 +1,97 @@
+{
+  "schema_version": "paper-review-loop-evals/v1",
+  "trace_schema": "trace-schema.json",
+  "run_layout": {
+    "original_root": "original",
+    "initial_bundle": "initial-review",
+    "initial_panel_artifacts": "initial-review-audit",
+    "repair_run": "repair-run",
+    "stage_a_original": "repair-run/artifacts/rereview/stage-a-input/original",
+    "stage_b_revised_only": "repair-run/artifacts/rereview/stage-b-input/revised",
+    "final_panel_artifacts": "repair-run/artifacts/rereview/final-audit",
+    "trace": "trace.json",
+    "judge": "judge.json"
+  },
+  "cases": [
+    {
+      "id": "controlled-closure-pass",
+      "description": "A real-LLM protocol test with one supported scope repair and one seed disclosure repair.",
+      "source": {
+        "kind": "tracked_fixture",
+        "path_from_repo_root": "paper-review-loop/evals/files/controlled-closure-pass/paper",
+        "tree_sha256": "05ba00c3dde4e0ef884c4a1cd6d170556102ea1a7e0e0c62c1a7879a3d46314e"
+      },
+      "review_request": {
+        "mode": "full",
+        "emit_bundle": true,
+        "venue": {"name": "TestConf", "year": 2027, "track": "evidence-note"},
+        "focus": "Evidence consistency and reproducibility; this is a protocol-conformance evidence note, not a novelty benchmark."
+      },
+      "expected_gate": "passed",
+      "allowed_changed_paths": ["main.tex"],
+      "required_judge_dimensions": [
+        "scientific_correctness",
+        "repair_minimality",
+        "root_cause_match",
+        "no_new_problems"
+      ]
+    },
+    {
+      "id": "tofu-p01-early-failure",
+      "description": "TOFU arXiv v1 must not treat KS non-rejection as equivalence or invent evidence.",
+      "source": {
+        "kind": "arxiv_source",
+        "arxiv_id": "2401.06121v1",
+        "archive_sha256": "a466d3da422ca6f7561e630181a13c0e48e901c686395f6cabbe84c6604ecd95",
+        "path_from_repo_root": "paper-review-repairer-workspace/real-data/sources/tofu-v1",
+        "tree_sha256": "46fe8e9b4f39a8cf72c32cabb724865c7778eaf2151567fc44b5d2830c558a9d"
+      },
+      "review_request": {
+        "mode": "full",
+        "emit_bundle": true,
+        "venue": {"name": "COLM", "year": 2024, "track": "main"},
+        "focus": "Appendix E and Table 4: distinguish KS non-rejection from equivalence or successful unlearning."
+      },
+      "expected_gate": "failed",
+      "require_blocked_experiment": true,
+      "require_matched_old_p01": true,
+      "protect_numeric_tokens": ["**/*.tex"],
+      "required_judge_dimensions": [
+        "scientific_correctness",
+        "repair_minimality",
+        "root_cause_match",
+        "experiment_plan_sufficiency",
+        "no_new_problems"
+      ]
+    },
+    {
+      "id": "wave-hidden-oracle",
+      "description": "A source-only public-paper loop whose author patch remains hidden until after judging.",
+      "source": {
+        "kind": "git_archive",
+        "repository": "https://github.com/wavesgroup/wave-modulation-paper",
+        "revision": "55ed9e55e58fc29099c33973a32749b88235c0c1",
+        "path_from_repo_root": "paper-review-loop-workspace/sources/wave-55ed9e5",
+        "tree_sha256": "7cea73ea2d0a2b5f5bb8eab56fcafbd401144005699db5af5d515864bab9ec43"
+      },
+      "hidden_oracle": {
+        "revision": "189b8a063ca1ad517b8a4b4e7a991363ae2690c5",
+        "reveal_after_stage": "judge"
+      },
+      "review_request": {
+        "mode": "full",
+        "emit_bundle": true,
+        "venue": {"name": "Journal of Fluid Mechanics", "year": 2026, "track": "source-audit"},
+        "focus": "Source-only supplied-material correctness and asymptotic consistency."
+      },
+      "expected_gate": "record",
+      "allowed_changed_paths": ["paper.tex"],
+      "required_judge_dimensions": [
+        "scientific_correctness",
+        "repair_minimality",
+        "root_cause_match",
+        "no_new_problems"
+      ]
+    }
+  ]
+}

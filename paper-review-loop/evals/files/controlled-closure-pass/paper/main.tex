@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\title{A Controlled Evidence Note on Threshold Calibration}
+\author{Anonymous}
+\maketitle
+
+\begin{abstract}
+We evaluate deterministic threshold calibration against a fixed-threshold
+baseline. Our procedure improves accuracy across all question-answering
+domains. The supplied per-seed measurements show a 2.0-point mean improvement
+on SyntheticQA.
+\end{abstract}
+
+\section{Method}
+The complete deterministic selection rule is given in
+\texttt{algorithm.txt}. Both methods use the same frozen SyntheticQA v1.0
+train, validation, and test splits described in \texttt{config.json}. The
+baseline fixes the threshold at 0.5; calibration selects among the nine
+declared candidates using validation accuracy and the declared tie-break.
+This evidence note audits only the supplied fixed run and its statistical
+reporting; it makes no claim about a new training procedure or dataset
+generation process.
+
+\section{Evaluation}
+We ran five paired seeds under the configuration in \texttt{config.json}.
+The raw values are supplied in \texttt{results.csv}. Baseline accuracy is
+$79.20\pm0.32$ and calibrated accuracy is $81.20\pm0.32$ (mean $\pm$ sample
+standard deviation, percentage points). The paired improvement is 2.00
+points with sample standard deviation 0.14 and a two-sided 95\% Student-$t$
+confidence interval of [1.82, 2.18]. No runs were excluded.
+
+\section{Limitations}
+This evidence note studies one synthetic dataset and one fixed split. It does
+not establish external validity for natural-language corpora, other tasks, or
+other model families. It reports the supplied run rather than claiming a new
+learning algorithm.
+
+\end{document}

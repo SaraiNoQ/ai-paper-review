@@ -1,0 +1,17 @@
+{
+  "source": "evaluation harness",
+  "status": "partial",
+  "focused_closure": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "F-001",
+        "verdict": "unresolved",
+        "evidence_anchors": ["main.tex:6", "main.tex:10"],
+        "reason": "No new ablation result exists, so attribution to component X remains unsupported."
+      }
+    ]
+  },
+  "blind_scan": {"status": "completed", "matched_findings": [], "new_findings": []},
+  "final_full_review": {"status": "not_run_gate_failed"}
+}

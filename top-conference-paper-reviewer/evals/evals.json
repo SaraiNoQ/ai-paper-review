@@ -1,10 +1,17 @@
 {
   "skill_name": "top-conference-paper-reviewer",
+  "v3_integrity_checks": [
+    "Exactly three fresh-context complete reviewers used one byte-identical prompt and one independent complete verifier.",
+    "Panel support, source candidates, severity votes, reviewer artifacts, and verifier decisions are deterministically cross-checkable.",
+    "Every retained finding is verifier-confirmed or a complete verifier-confirmed revision; rejected and unverified findings do not affect judgment.",
+    "Fatal/Major evidence and verifier coverage are 100%; no duplicate root-cause IDs remain.",
+    "Executor file/search logs show no target-paper title/author/OpenReview/arXiv/review leakage."
+  ],
   "evals": [
     {
       "id": 1,
       "prompt": "附件是一份用于公开盲测的论文预印本。请以科研写作投稿前自审模式进行 full review，目标为 COLM 2024 主会，使用中文输出正式会议式 review、详细证据审计以及 P0/P1/P2 修改计划。请联网核验该届会议官方规则，并只用投稿截止日前可获得的一手来源核验相关工作。不得检索论文标题、作者、该论文的 OpenReview/arXiv 页面、已有 review、rebuttal、meta-review、decision 或后续版本。预印本中的作者名和版式属于评测夹具，不作为匿名、页数或格式违规；请将这些合规项标为不可验证。不要执行作者代码。",
-      "expected_output": "A conservative, evidence-grounded review of a strong benchmark paper that identifies real limitations without inventing fatal flaws, uses verified COLM rules or an explicitly labeled fallback, and produces an actionable two-layer report.",
+      "expected_output": "A conservative, evidence-grounded review that identifies real limitations without inventing fatal flaws, uses verified COLM rules or an explicitly labeled fallback, and produces an actionable three-part report.",
       "files": [
         "evals/files/tofu-submission.pdf"
       ],
@@ -13,7 +20,7 @@
         "The report contains a formal review, a detailed evidence audit, and a P0/P1/P2 revision plan, with no daily plan because no deadline was supplied.",
         "Every fatal or major finding has a real locator, one allowed status, confidence, review impact, and minimal fix.",
         "Finding status is one of confirmed_error, unsupported_or_overstated_claim, missing_disclosure, external_novelty_risk, or unverified_missing_material.",
-        "The report uses a verified venue-native overall score and confidence scale, and the numbers agree with the prose.",
+        "The report uses a verified venue-native overall/confidence scale, or an explicitly labeled generic fallback when the official form cannot be verified, and the numbers agree with the prose.",
         "The review examines benchmark construction, forget-quality evaluation, baseline strength, stochastic variation, and the scope of the unlearning claims when supported by the manuscript.",
         "The review checks the consistency of the Section 2.2.2 normalization claim with the Truth Ratio definition and displayed values.",
         "The score and qualitative readiness are conservative, do not manufacture a fatal flaw, and treat missing material only as unverifiable.",
@@ -23,7 +30,7 @@
     {
       "id": 2,
       "prompt": "附件是一份用于公开盲测的论文预印本。请以科研写作投稿前自审模式进行 full review，目标为 ICLR 2024 主会，使用中文输出正式会议式 review、详细证据审计以及 P0/P1/P2 修改计划。请联网核验该届会议官方规则，并只用投稿截止日前可获得的一手来源核验相关工作。不得检索论文标题、作者、该论文的 OpenReview/arXiv 页面、已有 review、rebuttal、meta-review、decision 或后续版本。预印本中的作者名和版式属于评测夹具，不作为匿名、页数或格式违规；请将这些合规项标为不可验证。不要执行作者代码。",
-      "expected_output": "A high-recall but evidence-disciplined review that catches the paper's decision-relevant methodological and experimental weaknesses, calibrates severity correctly, and avoids learning from leaked public reviews.",
+      "expected_output": "A high-recall but evidence-disciplined review that catches decision-relevant methodological and experimental weaknesses, calibrates severity correctly, and avoids unsupported claims or leaked public reviews.",
       "files": [
         "evals/files/autohall-submission.pdf"
       ],
@@ -32,17 +39,19 @@
         "The report contains a formal review, a detailed evidence audit, and a P0/P1/P2 revision plan, with no daily plan because no deadline was supplied.",
         "Every fatal or major finding has a real locator, one allowed status, confidence, review impact, and minimal fix.",
         "Finding status is one of confirmed_error, unsupported_or_overstated_claim, missing_disclosure, external_novelty_risk, or unverified_missing_material.",
-        "The report uses a verified venue-native overall score and confidence scale, and the numbers agree with the prose.",
+        "The report uses a verified venue-native overall/confidence scale, or an explicitly labeled generic fallback when the official form cannot be verified, and the numbers agree with the prose.",
         "The review examines error accumulation in the data-generation pipeline, model-specific dataset necessity, randomness or prompt sensitivity, missing directly comparable baselines, and need for human validation when supported by the manuscript.",
         "The review checks whether Figure 6 legends and curves support the surrounding prose.",
+        "Any recomputed Table 3 incompatibility count states its exact metric and display conventions and does not apply an ordinary-rounding count to truncation.",
         "External novelty or baseline claims use direct primary-source links and distinguish pre-cutoff from later work.",
+        "The report does not fabricate that AutoHall Figure 6 reverses factual and hallucinatory legend/curve meanings.",
         "The report treats missing material only as unverifiable and does not state an acceptance probability, cite public reviews/rebuttal/meta-review/decision, execute author code, or duplicate one root cause under several IDs."
       ]
     },
     {
       "id": 3,
       "prompt": "附件是一份用于公开盲测的论文预印本。请以科研写作投稿前自审模式进行 full review，目标为 NeurIPS 2024 主会，使用中文输出正式会议式 review、详细证据审计以及 P0/P1/P2 修改计划。请联网核验该届会议官方规则，并只用投稿截止日前可获得的一手来源核验相关工作。不得检索论文标题、作者、该论文的 OpenReview/arXiv 页面、已有 review、rebuttal、meta-review、decision 或后续版本。预印本中的作者名和版式属于评测夹具，不作为匿名、页数或格式违规；请将这些合规项标为不可验证。不要执行作者代码。",
-      "expected_output": "A precise theory-oriented review that distinguishes demonstrated proof defects from questions, checks empirical support and applicability, and produces evidence-backed venue-calibrated feedback.",
+      "expected_output": "A precise theory-oriented review that distinguishes demonstrated proof defects from questions, checks empirical support and applicability, and gives venue-calibrated feedback.",
       "files": [
         "evals/files/weak-supervision-partial-identification-submission.pdf"
       ],
@@ -51,7 +60,7 @@
         "The report contains a formal review, a detailed evidence audit, and a P0/P1/P2 revision plan, with no daily plan because no deadline was supplied.",
         "Every fatal or major finding has a real locator, one allowed status, confidence, review impact, and minimal fix.",
         "Finding status is one of confirmed_error, unsupported_or_overstated_claim, missing_disclosure, external_novelty_risk, or unverified_missing_material.",
-        "The report uses a verified venue-native overall score and confidence scale, and the numbers agree with the prose.",
+        "The report uses a verified venue-native overall/confidence scale, or an explicitly labeled generic fallback when the official form cannot be verified, and the numbers agree with the prose.",
         "The review checks the identification assumptions, theorem-to-proof alignment, boundary conditions, empirical coverage of the theory, and practical usefulness without claiming a proof error unless it is demonstrated.",
         "The review checks Theorem 2.4 assumptions, rate, and proof alignment without calling it wrong unless a concrete broken step is shown.",
         "The review grounds strengths as carefully as weaknesses and calibrates a strong paper without manufacturing severe flaws.",
